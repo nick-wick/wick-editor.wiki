@@ -40,6 +40,8 @@ Similarly, if **project.hitTestOptions.overlap** is true, then **overlapX** and 
 If **project.hitTestOptions.intersections** is true, then an **intersections** field is included in the object returned by **hits()**. The field is an array of objects in the form **{x, y}**.
 ![Demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_intersections.gif)
 
+>**Note:** The intersection coordinates are given in global coordinates, so they will be accurate in the root clip but may not be accurate inside a clip.
+
 # Advanced
 ![Demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_advanced.gif)
 For the fastest code, here are a few tips:
@@ -47,3 +49,4 @@ For the fastest code, here are a few tips:
 - When hitting with lots of objects, use **A.hits()** rather than a bunch of calls like**A.hits(X)**, **A.hits(Y)**, **A.hits(Z)**... This is because **A.hits()** is optimized with a quadtree.
 - As much as possible, do all your calls to **hits()** in a single block, rather than moving, scaling, and rotating clips in between calls. This is especially true with the **CONVEX** mode, because the convex hull calculations are memoized and transforming clips can scrap the memoized values.
 - If you're not using the **offset** values or **overlap** values, disable them in the call to **hits()**.
+- Note that **intersections** are given in global coordinates, whereas **offset** and **overlap** values are given in the coordinate system of **A**'s parent clip.
