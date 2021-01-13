@@ -1,7 +1,7 @@
 # Hit Testing
 This page describes how to get object collisions in [Wick Editor](https://wickeditor.com) using the function **hits()**.
 
-![Demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo1.gif)
+![Demo of the various hitTestOptions](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo1.gif)
 
 # Calling hits()
 There are two main ways to use the function:
@@ -10,8 +10,6 @@ There are two main ways to use the function:
 	 - Example return value: `[ {clip: B, offsetX: 10, offsetY: 20}, {clip: D, offsetX: 15, offsetY: 5} ]`
  - **A.hits(B)**: this returns info about **A** colliding with **B**.
 	 - Example return value: `{offsetX: 10, offsetY: 20}`
-
-> **Note:** if you want to check all of **A**'s collisions, you could loop over all the other clips and call **A.hits(otherClip)**, but it's faster to call **A.hits()** because it's optimized with a quadtree.
 
 # hitTestOptions()
 There are several settings you can change about the information that gets returned from **hits()**, and how it's calculated. You can change these settings with a call like this: 
@@ -26,10 +24,10 @@ The global settings can be overridden in a single call to **hits()** by adding a
 **project.hitTestOptions.mode** can either be **'RECTANGLE'** or **'CONVEX'**. 
 
 **RECTANGLE** mode collides objects based on rectangular bounding boxes around each object. This runs the fastest.
-![A demo of a call to hits()](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo2.gif)
+![A demo of the RECTANGLE mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo2.gif)
 
 **CONVEX** mode collides objects based on their convex hulls. This is slower to calculate, but more accurate.
-![A demo of a call to hits()](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo3.gif)
+![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo3.gif)
 
 ## Offset and Overlap
 If **project.hitTestOptions.offset** is true, then **offsetX** and **offsetY** fields are included in the object returned by **hits()**. In the call **A.hits(B)**, the **offset** values give the amount that **A.x** and **A.y** need to change in order for **A** and **B** to no longer collide. **offset** is in the direction from the origin of **B** to the origin of **A**.
@@ -40,8 +38,12 @@ Similarly, if **project.hitTestOptions.overlap** is true, then **overlapX** and 
 
 ## Intersections
 If **project.hitTestOptions.intersections** is true, then an **intersections** field is included in the object returned by **hits()**. The field is an array of objects in the form **{x, y}**.
+![Demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_intersections.gif)
 
 # Advanced
-For the fastest calculations, here are a few tips:
+![Demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_advanced.gif)
+For the fastest code, here are a few tips:
 
-- Don't
+- When hitting with lots of objects, use **A.hits()** rather than a bunch of calls like**A.hits(X)**, **A.hits(Y)**, **A.hits(Z)**... This is because **A.hits()** is optimized with a quadtree.
+- As much as possible, do all your calls to **hits()** in a single block, rather than moving, scaling, and rotating clips in between calls. This is especially true with the **CONVEX** mode, because the convex hull calculations are memoized and transforming clips can scrap the memoized values.
+- If you're not using the **offset** values or **overlap** values, disable them in the call to **hits()**.
