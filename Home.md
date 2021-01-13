@@ -24,29 +24,33 @@ The global settings can be overridden in a single call to **hits()** by adding a
 **project.hitTestOptions.mode** can either be **'RECTANGLE'** or **'CONVEX'**. 
 
 **RECTANGLE** mode collides objects based on rectangular bounding boxes around each object. This runs the fastest.
-![A demo of the RECTANGLE mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo2.gif)
+![A demo of the RECTANGLE mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_rectangle.gif)
 
 **CONVEX** mode collides objects based on their convex hulls. This is slower to calculate, but more accurate.
-![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo3.gif)
+![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_convex.gif)
 
 ## Offset and Overlap
 If **project.hitTestOptions.offset** is true, then **offsetX** and **offsetY** fields are included in the object returned by **hits()**. In the call **A.hits(B)**, the **offset** values give the amount that **A.x** and **A.y** need to change in order for **A** and **B** to no longer collide. **offset** is in the direction from the origin of **B** to the origin of **A**.
 
+![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_offset.gif)
+
 Similarly, if **project.hitTestOptions.overlap** is true, then **overlapX** and **ovarlapY** fields are included in the object returned by **hits()**. These values also give the the amount that **A.x** and **A.y** need to change in order for **A** and **B** to no longer collide, except it is in the direction with the least overlap, that requires the least movement to stop colliding.
+
+![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_overlap.gif)
 
 >**Note:** The offset and overlap values are in the coordinate system of **A** in the call **A.hits(B)**, which may be different from **B**'s coordinate system if they have different parent clips.
 
 ## Intersections
 If **project.hitTestOptions.intersections** is true, then an **intersections** field is included in the object returned by **hits()**. The field is an array of objects in the form **{x, y}**.
 
-![Demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_intersections.gif)
+![Intersections demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_intersections.gif)
 
 >**Note:** The intersection coordinates are given in global coordinates, so they will be accurate in the root clip but may not be accurate inside a clip.
 
 # Advanced
 
 
-![Demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_advanced.gif)
+![Advanced demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_advanced.gif)
 
 
 For the fastest code, here are a few tips:
