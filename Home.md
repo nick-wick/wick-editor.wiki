@@ -7,9 +7,9 @@ This page describes how to get object collisions in [Wick Editor](https://wicked
 There are two main ways to use the function:
  
  - **A.hits()**: this returns an array of info about the things **A** collides with.
-	 - For example: `[ {clip: B, offsetX: 10, offsetY: 20}, {clip: D, offsetX: 15, offsetY: 5} ]`
+	 - Example return value: `[ {clip: B, offsetX: 10, offsetY: 20}, {clip: D, offsetX: 15, offsetY: 5} ]`
  - **A.hits(B)**: this returns info about **A** colliding with **B**.
-	 - For example: `{offsetX: 10, offsetY: 20}`
+	 - Example return value: `{offsetX: 10, offsetY: 20}`
 
 > **Note:** if you want to check all of **A**'s collisions, you could loop over all the other clips and call **A.hits(otherClip)**, but it's faster to call **A.hits()** because it's optimized with a quadtree.
 
@@ -26,8 +26,10 @@ The global settings can be overridden in a single call to **hits()** by adding a
 **project.hitTestOptions.mode** can either be **'RECTANGLE'** or **'CONVEX'**. 
 
 **RECTANGLE** mode collides objects based on rectangular bounding boxes around each object. This runs the fastest.
+![A demo of a call to hits()](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo2.gif)
 
 **CONVEX** mode collides objects based on their convex hulls. This is slower to calculate, but more accurate.
+![A demo of a call to hits()](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo3.gif)
 
 ## Offset and Overlap
 If **project.hitTestOptions.offset** is true, then **offsetX** and **offsetY** fields are included in the object returned by **hits()**. In the call **A.hits(B)**, the **offset** values give the amount that **A.x** and **A.y** need to change in order for **A** and **B** to no longer collide. **offset** is in the direction from the origin of **B** to the origin of **A**.
@@ -38,3 +40,8 @@ Similarly, if **project.hitTestOptions.overlap** is true, then **overlapX** and 
 
 ## Intersections
 If **project.hitTestOptions.intersections** is true, then an **intersections** field is included in the object returned by **hits()**. The field is an array of objects in the form **{x, y}**.
+
+# Advanced
+For the fastest calculations, here are a few tips:
+
+- Don't
