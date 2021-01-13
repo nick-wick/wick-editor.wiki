@@ -1,7 +1,7 @@
-
-
 # Hit Testing
 This page describes how to get object collisions in [Wick Editor](https://wickeditor.com) using the function **hits()**.
+
+![Demo](http://nikolasdiamant.com/content/face_shirt1.jpg)
 
 # Calling hits()
 There are two main ways to use the function:
