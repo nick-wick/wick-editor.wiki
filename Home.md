@@ -38,6 +38,7 @@ Similarly, if **project.hitTestOptions.overlap** is true, then **overlapX** and 
 
 ## Intersections
 If **project.hitTestOptions.intersections** is true, then an **intersections** field is included in the object returned by **hits()**. The field is an array of objects in the form **{x, y}**.
+
 ![Demo](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_intersections.gif)
 
 >**Note:** The intersection coordinates are given in global coordinates, so they will be accurate in the root clip but may not be accurate inside a clip.
