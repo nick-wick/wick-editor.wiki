@@ -62,9 +62,15 @@ For the fastest code, here are a few tips:
 - If you're not using the **intersections**, **offset**, or **overlap** values, disable them in the call to **hits()**.
 
 Note that **intersections** are given in global coordinates, whereas **offset** and **overlap** values are given in the coordinate system of **A**'s parent clip. So this is good:
+
 `let hit = A.hits(B);`
+
 `A.x += hit.offsetX;`
+
 `A.y += hit.offsetY;`
+
 But *this* potentially will give unexpected results if **B** has a different parent clip than **A**:
+
 `B.x -= hit.offsetX;`
+
 `B.y -= hit.offsetY;`
