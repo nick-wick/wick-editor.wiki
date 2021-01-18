@@ -61,7 +61,9 @@ For the fastest code, here are a few tips:
 - As much as possible, do all your calls to **hits()** in a single block, rather than moving, scaling, and rotating clips in between calls. This is especially true with the **CONVEX** mode, because the convex hull calculations are memoized and transforming clips can scrap the memoized values.
 - If you're not using the **intersections**, **offset**, or **overlap** values, disable them in the call to **hits()**.
 
-Note that **intersections** are given in global coordinates, whereas **offset** and **overlap** values are given in the coordinate system of **A**'s parent clip. So this is good:
+Note that **intersections** are given in global coordinates, and whereas **offset** and **overlap** values are given in the coordinate system of **A**'s parent clip. 
+
+Since the values are in local coordinates, the local coordinate systems may vary between **A** and **B** if they are scaled or rotated differently from one another. So this is good:
 
 `let hit = A.hits(B);`
 
@@ -69,7 +71,7 @@ Note that **intersections** are given in global coordinates, whereas **offset** 
 
 `A.y += hit.offsetY;`
 
-But *this* potentially will give unexpected results if **B** has a different parent clip than **A**:
+But *this* potentially will give unexpected results if **B** has a different parent clip and different transformations from **A**:
 
 `B.x -= hit.offsetX;`
 
