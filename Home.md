@@ -32,11 +32,11 @@ The global settings can be overridden in a single call to **hits()** by adding a
 ## Offset and Overlap
 If **project.hitTestOptions.offset** is true, then **offsetX** and **offsetY** fields are included in the object returned by **hits()**. In the call **A.hits(B)**, the **offset** values give the amount that **A.x** and **A.y** need to change in order for **A** and **B** to no longer collide. **offset** is in the direction from the origin of **B** to the origin of **A**.
 
-![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_offset.gif)
+![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_offset.png)
 
 Similarly, if **project.hitTestOptions.overlap** is true, then **overlapX** and **ovarlapY** fields are included in the object returned by **hits()**. These values also give the the amount that **A.x** and **A.y** need to change in order for **A** and **B** to no longer collide, except it is in the direction with the least overlap, that requires the least movement to stop colliding.
 
-![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_overlap.gif)
+![A demo of the CONVEX mode](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_overlap.png)
 
 >**Note:** The offset and overlap values are in the coordinate system of **A** in the call **A.hits(B)**, which may be different from **B**'s coordinate system if they have different parent clips.
 
