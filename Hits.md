@@ -3,7 +3,7 @@ This page describes how to get object collisions in [Wick Editor](https://wicked
 
 **You can download the demo file here:** [Demo File](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/wick-files/HitsDemo.wick)
 
-![Demo of the various hitTestOptions](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/hits_demo.gif)
+![Demo of the various hitTestOptions](https://raw.githubusercontent.com/wiki/nick-wick/wick-editor/images/hits_demo.gif)
 
 # Calling hits()
 There are two main ways to use the function:
